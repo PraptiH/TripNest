@@ -214,8 +214,8 @@ a {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  animation: hero-reveal 2.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-  will-change: clip-path, opacity;
+  animation: hero-parallax 45s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 .hero-media-inner {
@@ -224,8 +224,8 @@ a {
   background-image: url("/images/hero-island.png");
   background-position: right 20%;
   background-size: 100% auto;
-  transform: scale(1.08);
-  animation: hero-parallax 45s ease-in-out infinite alternate;
+  transform: scale(1.06);
+  animation: hero-image-zoom 20s ease-in-out infinite alternate;
   will-change: transform;
 }
 
@@ -241,30 +241,23 @@ a {
   );
 }
 
-@keyframes hero-reveal {
+@keyframes hero-parallax {
   from {
-    clip-path: inset(16% 4% 16% 4%);
-    opacity: 0;
+    transform: translate3d(0, 0, 0);
   }
 
   to {
-    clip-path: inset(0);
-    opacity: 1;
+    transform: translate3d(0, calc(var(--hero-parallax, 0px) * -0.25 + 28px), 0);
   }
 }
 
-@keyframes hero-parallax {
+@keyframes hero-image-zoom {
   from {
-    transform: translate3d(0, calc(var(--hero-parallax, 0px) * -0.25), 0) scale(1.08);
+    transform: scale(1.06);
   }
 
   to {
-    transform: translate3d(
-        0,
-        calc(var(--hero-parallax, 0px) * -0.25 + 28px),
-        0
-      )
-      scale(1.12);
+    transform: scale(1.12);
   }
 }
 
