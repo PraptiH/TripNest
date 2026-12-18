@@ -98,14 +98,50 @@ const initialReports: Report[] = [
   },
 ];
 
-const categoryIcons: Record<Exclude<Category, "All updates">, string> = {
-  Crowds: "◉",
-  Transport: "↗",
-  Weather: "☁",
-  Costs: "$",
-  Stays: "⌂",
-  Food: "⌑",
-};
+type ReportCategory = Exclude<Category, "All updates">;
+
+function CategoryIcon({ category }: { category: ReportCategory }) {
+  return (
+    <svg
+      aria-hidden="true"
+      className="category-icon"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      viewBox="0 0 24 24"
+    >
+      {category === "Crowds" && (
+        <>
+          <path d="M16 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="10" cy="7" r="4" />
+          <path d="M20 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+        </>
+      )}
+      {category === "Transport" && (
+        <>
+          <path d="M5 18V6a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v12M5 12h14M7 8h.01M17 8h.01M8 21v-3m8 3v-3" />
+          <path d="M5 16h14" />
+        </>
+      )}
+      {category === "Weather" && (
+        <path d="M20 16.2A4.5 4.5 0 0 0 17 8h-1.2A6 6 0 1 0 6 18h11a4 4 0 0 0 3-1.8Z" />
+      )}
+      {category === "Costs" && (
+        <>
+          <path d="M5 3.5h14v17l-3.5-2-3.5 2-3.5-2-3.5 2v-17Z" />
+          <path d="M12 7v10m3-7.5c0-1.1-1.3-2-3-2s-3 .9-3 2 1.3 2 3 2 3 .9 3 2-1.3 2-3 2-3-.9-3-2" />
+        </>
+      )}
+      {category === "Stays" && (
+        <path d="M3 19V5m0 9h18v5M3 10h5a4 4 0 0 1 4 4m0 0V9h5a4 4 0 0 1 4 4v1" />
+      )}
+      {category === "Food" && (
+        <path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18m10-18v18m0-18c-2 2-3 4.5-3 7h3" />
+      )}
+    </svg>
+  );
+}
 
 function formatDate(date: string) {
   return new Intl.DateTimeFormat("en", {
@@ -205,7 +241,7 @@ export default function Home() {
 
   return (
     <main>
-      <header className="nav">
+      <header className="nav" id="top">
         <a className="brand" href="#" aria-label="TripNest home">
           <span className="brand-mark">T</span>
           <span>Trip<span>Nest</span></span>
@@ -219,35 +255,29 @@ export default function Home() {
       </header>
 
       <section className="hero">
-        <div className="hero-overlay" />
+        <div
+          className="hero-overlay"
+          role="img"
+          aria-label="Illustrative tropical island and lagoon photo, not live destination imagery"
+        />
         <div className="hero-content">
-          <div className="live-label"><span className="live-dot" /> Travel reality, from real people</div>
+          <div className="live-label"><span className="live-dot" /> Travel, seen from the ground</div>
           <h1>Know before<br />you <em>go.</em></h1>
           <p className="hero-copy">
             The latest on-the-ground updates help you see beyond the postcard:
             what&apos;s crowded, closed, costly, or worth knowing today.
           </p>
-          <a className="hero-link" href="#updates">See what travelers are reporting <span>↓</span></a>
-        </div>
-        <div className="hero-note">
-          <span className="note-icon">i</span>
-          <span>Reports show when they were posted and whether they&apos;ve been checked.</span>
+          <a className="hero-link" href="#updates">Browse the latest field notes <span>↓</span></a>
         </div>
       </section>
-
-      <div className="demo-notice" role="note">
-        <span className="notice-icon">!</span>
-        <p><strong>Prototype preview:</strong> The reports and photos below are illustrative examples, not live destination information. No external reports or verification are connected yet.</p>
-      </div>
 
       <section className="section updates-section" id="updates">
         <div className="section-heading">
           <div>
             <p className="section-kicker">The ground truth</p>
-            <h2>What travelers are reporting</h2>
-            <p className="section-description">Every update has a date and a clear verification status. Newer reports may be more useful—but always check local guidance.</p>
+            <h2>The latest from the ground</h2>
+            <p className="section-description">Every update is time-stamped. Newer reports may be more useful—but always check local guidance.</p>
           </div>
-          <div className="feed-place"><span className="pin">⌖</span><span>Example destination</span><strong>Bali, Indonesia</strong></div>
         </div>
 
         <div className="feed-tools">
@@ -270,6 +300,7 @@ export default function Home() {
                 type="button"
                 aria-pressed={activeCategory === category}
               >
+                {category !== "All updates" && <CategoryIcon category={category} />}
                 {category}
               </button>
             ))}
@@ -286,8 +317,9 @@ export default function Home() {
                 aria-label={report.mediaKind === "video" ? undefined : report.imageAlt || "No photo attached to this report"}
               >
                 {report.mediaKind === "video" && <video className="report-video" src={report.image} controls aria-label={report.imageAlt} />}
-                {report.image ? <span className="photo-caption">{report.visitorUpload ? "Visitor media · local preview" : "Illustrative photo"}</span> : <span className="no-photo-label">No photo attached</span>}
-                <span className="category-tag"><span>{categoryIcons[report.category]}</span>{report.category}</span>
+                {report.visitorUpload && <span className="photo-caption">Visitor media · local preview</span>}
+                {!report.image && <span className="no-photo-label">No photo attached</span>}
+                <span className="category-tag"><CategoryIcon category={report.category} />{report.category}</span>
               </div>
               <div className="report-body">
                 <div className="report-meta">
@@ -296,13 +328,12 @@ export default function Home() {
                 </div>
                 <h3>{report.title}</h3>
                 <p>{report.details}</p>
-                <div className={`verification ${report.verification === "Needs verification" ? "pending" : ""}`}>
-                  <span className="verification-icon" aria-hidden="true">
-                    {report.verification === "Verified visitor" ? "✓" : report.verification === "Needs verification" ? "…" : report.verification === "Unverified" ? "!" : "◌"}
-                  </span>
-                  {report.verification}
-                  {report.verification !== "Needs verification" && <span className="demo-status"> · demo status</span>}
-                </div>
+                {report.verification === "Needs verification" && (
+                  <div className="verification pending">
+                    <span className="verification-icon" aria-hidden="true">…</span>
+                    {report.verification}
+                  </div>
+                )}
               </div>
             </article>
           ))}
@@ -315,8 +346,6 @@ export default function Home() {
             </div>
           )}
         </div>
-        <p className="results-note">Showing {filteredReports.length} {filteredReports.length === 1 ? "update" : "updates"} · Example data only</p>
-        <p className="verification-note"><strong>How to read these labels:</strong> “Verified visitor” checks the reporter or visit evidence; “Community confirmed” means reports align; “Unverified” has not been checked. Neither label guarantees conditions are unchanged. All statuses here are illustrative.</p>
       </section>
 
       <section className="how-section" id="how-it-works">
@@ -367,12 +396,30 @@ export default function Home() {
       </section>
 
       <footer className="footer" id="trust">
-        <a className="brand footer-brand" href="#" aria-label="TripNest home">
-          <span className="brand-mark">T</span>
-          <span>Trip<span>Nest</span></span>
-        </a>
-        <p>See the place beyond the postcard.</p>
-        <span className="footer-note">Prototype · Example reports are not live travel advice.</span>
+        <div className="footer-inner">
+          <div className="footer-brand-block">
+            <a className="brand footer-brand" href="#top" aria-label="TripNest home">
+              <span className="brand-mark">T</span>
+              <span>Trip<span>Nest</span></span>
+            </a>
+            <p className="footer-description">Know what a place is really like before you go.</p>
+          </div>
+          <nav className="footer-navigation" aria-label="Footer navigation">
+            <div className="footer-column">
+              <h2>Explore</h2>
+              <a href="#updates">Latest updates</a>
+              <a href="#how-it-works">How it works</a>
+            </div>
+            <div className="footer-column">
+              <h2>Contribute</h2>
+              <a href="#share-report">Share an update</a>
+            </div>
+          </nav>
+        </div>
+        <div className="footer-bottom">
+          <span>© TripNest</span>
+          <a href="#top">Back to top ↑</a>
+        </div>
       </footer>
     </main>
   );

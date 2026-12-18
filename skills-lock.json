@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "pixel-rules": {
+      "commit": "bb44aa59a87888d25a1b755f1ded28b85f6c6537",
+      "computedHash": "0cdc92f3ff3af703de5c75162485fd7daf903ed73fd1785fd2c19c63ec5f61f3",
+      "skillPath": "skills/pixel-rules/SKILL.md",
+      "source": "cy-r0x/pixel-rules",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
