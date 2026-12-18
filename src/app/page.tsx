@@ -302,19 +302,19 @@ export default function Home() {
                   <span className="live-dot" /> Travel, seen from the ground
                 </div>
                 <h1>
-                  <span className="hero-word" style={{ animationDelay: "180ms" }}>
-                    Know
-                  </span>{" "}
-                  <span className="hero-word" style={{ animationDelay: "260ms" }}>
-                    before
-                  </span>
-                  <br />
-                  <span className="hero-word" style={{ animationDelay: "400ms" }}>
-                    you
-                  </span>{" "}
-                  <span className="hero-word" style={{ animationDelay: "480ms" }}>
-                    <em>go.</em>
-                  </span>
+                  <span className="hero-word" style={{ animationDelay: "240ms" }}>
+                                      Know
+                                    </span>{" "}
+                                    <span className="hero-word" style={{ animationDelay: "460ms" }}>
+                                      before
+                                    </span>
+                                    <br />
+                                    <span className="hero-word" style={{ animationDelay: "680ms" }}>
+                                      you
+                                    </span>{" "}
+                                    <span className="hero-word" style={{ animationDelay: "900ms" }}>
+                                      <em>go.</em>
+                                    </span>
                 </h1>
                 <p className="hero-copy">
                   The latest on-the-ground updates help you see beyond the postcard:

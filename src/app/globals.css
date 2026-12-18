@@ -214,7 +214,7 @@ a {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  animation: hero-reveal 1.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: hero-reveal 2.6s cubic-bezier(0.16, 1, 0.3, 1) both;
   will-change: clip-path, opacity;
 }
 
@@ -225,7 +225,7 @@ a {
   background-position: right 20%;
   background-size: 100% auto;
   transform: scale(1.08);
-  animation: hero-parallax 22s ease-in-out infinite alternate;
+  animation: hero-parallax 45s ease-in-out infinite alternate;
   will-change: transform;
 }
 
@@ -345,20 +345,20 @@ a {
 
 .hero-word {
   display: inline-block;
-  animation: hero-word-in 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: hero-word-in 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
   will-change: transform, opacity;
 }
 
 .hero .live-label {
-  animation: hero-fade-up 900ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
+  animation: hero-fade-up 1.4s cubic-bezier(0.16, 1, 0.3, 1) 260ms both;
 }
 
 .hero .hero-copy {
-  animation: hero-fade-up 900ms cubic-bezier(0.16, 1, 0.3, 1) 360ms both;
+  animation: hero-fade-up 1.4s cubic-bezier(0.16, 1, 0.3, 1) 520ms both;
 }
 
 .hero-link {
-  animation: hero-cta-in 900ms cubic-bezier(0.16, 1, 0.3, 1) 900ms both;
+  animation: hero-cta-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1400ms both;
 }
 
 .hero-float {
@@ -374,7 +374,7 @@ a {
   aspect-ratio: 1;
   border: 1px solid rgba(221, 232, 220, 0.32);
   border-radius: 50%;
-  animation: hero-float-spin 28s linear infinite;
+  animation: hero-float-spin 55s linear infinite;
 }
 
 .hero-float--spark {
@@ -383,7 +383,7 @@ a {
   color: var(--lime);
   font-size: 26px;
   line-height: 1;
-  animation: hero-float-drift 7s ease-in-out infinite alternate;
+  animation: hero-float-drift 16s ease-in-out infinite alternate;
 }
 
 .hero-float--dot {
@@ -393,7 +393,7 @@ a {
   height: 9px;
   border-radius: 50%;
   background: var(--rust);
-  animation: hero-float-drift 5.5s ease-in-out infinite alternate-reverse;
+  animation: hero-float-drift 12s ease-in-out infinite alternate-reverse;
 }
 
 @keyframes hero-word-in {
