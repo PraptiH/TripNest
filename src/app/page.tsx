@@ -158,12 +158,39 @@ export default function Home() {
   const [reports, setReports] = useState(initialReports);
   const [submitted, setSubmitted] = useState(false);
   const [formError, setFormError] = useState("");
-  const mediaUrls = useRef<string[]>([]);
+    const mediaUrls = useRef<string[]>([]);
+    const heroRef = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    const urls = mediaUrls.current;
-    return () => urls.forEach((url) => URL.revokeObjectURL(url));
-  }, []);
+    useEffect(() => {
+      const urls = mediaUrls.current;
+      return () => urls.forEach((url) => URL.revokeObjectURL(url));
+    }, []);
+
+    useEffect(() => {
+      const hero = heroRef.current;
+      if (!hero) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      let frame = 0;
+      const update = () => {
+        const offset = Math.min(window.scrollY, 520) * 0.32;
+        hero.style.setProperty("--hero-parallax", `${offset}px`);
+        frame = 0;
+      };
+      const onScroll = () => {
+        if (frame) return;
+        frame = window.requestAnimationFrame(update);
+      };
+
+      update();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      return () => {
+        if (frame) window.cancelAnimationFrame(frame);
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("resize", onScroll);
+      };
+    }, []);
 
   const filteredReports = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -254,22 +281,50 @@ export default function Home() {
         <a className="primary-button small" href="#share-report">Share an update <span aria-hidden="true">+</span></a>
       </header>
 
-      <section className="hero">
-        <div
-          className="hero-overlay"
-          role="img"
-          aria-label="Illustrative tropical island and lagoon photo, not live destination imagery"
-        />
-        <div className="hero-content">
-          <div className="live-label"><span className="live-dot" /> Travel, seen from the ground</div>
-          <h1>Know before<br />you <em>go.</em></h1>
-          <p className="hero-copy">
-            The latest on-the-ground updates help you see beyond the postcard:
-            what&apos;s crowded, closed, costly, or worth knowing today.
-          </p>
-          <a className="hero-link" href="#updates">Browse the latest field notes <span>↓</span></a>
-        </div>
-      </section>
+      <section className="hero" ref={heroRef}>
+              <div
+                className="hero-visual"
+                role="img"
+                aria-label="Illustrative tropical island and lagoon photo, not live destination imagery"
+              >
+                <div className="hero-media">
+                  <div className="hero-media-inner" />
+                </div>
+                <div className="hero-overlay" />
+              </div>
+              <span className="hero-float hero-float--ring" aria-hidden="true" />
+              <span className="hero-float hero-float--spark" aria-hidden="true">
+                ✦
+              </span>
+              <span className="hero-float hero-float--dot" aria-hidden="true" />
+              <div className="hero-content">
+                <div className="live-label">
+                  <span className="live-dot" /> Travel, seen from the ground
+                </div>
+                <h1>
+                  <span className="hero-word" style={{ animationDelay: "180ms" }}>
+                    Know
+                  </span>{" "}
+                  <span className="hero-word" style={{ animationDelay: "260ms" }}>
+                    before
+                  </span>
+                  <br />
+                  <span className="hero-word" style={{ animationDelay: "400ms" }}>
+                    you
+                  </span>{" "}
+                  <span className="hero-word" style={{ animationDelay: "480ms" }}>
+                    <em>go.</em>
+                  </span>
+                </h1>
+                <p className="hero-copy">
+                  The latest on-the-ground updates help you see beyond the postcard:
+                  what&apos;s crowded, closed, costly, or worth knowing today.
+                </p>
+                <a className="hero-link" href="#updates">
+                  Browse the latest field notes <span>↓</span>
+                </a>
+              </div>
+            </section>
 
       <section className="section updates-section" id="updates">
         <div className="section-heading">
