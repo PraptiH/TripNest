@@ -283,46 +283,41 @@ export default function Home() {
 
       <section className="hero" ref={heroRef}>
               <div
-                className="hero-visual"
-                role="img"
-                aria-label="Illustrative tropical island and lagoon photo, not live destination imagery"
-              >
-                <div className="hero-media">
-                  <div className="hero-media-inner" />
-                </div>
-                <div className="hero-overlay" />
-              </div>
-              <span className="hero-float hero-float--ring" aria-hidden="true" />
-              <span className="hero-float hero-float--spark" aria-hidden="true">
-                ✦
-              </span>
-              <span className="hero-float hero-float--dot" aria-hidden="true" />
+                              className="hero-visual"
+                              role="img"
+                              aria-label="Illustrative Costa Rica-inspired eco-tourism mountain scenery, not live destination imagery"
+                            >
+                              <div className="hero-media">
+                                <div className="hero-media-inner" />
+                              </div>
+                              <div className="hero-overlay" />
+                                                          </div>
               <div className="hero-content">
                 <div className="live-label">
-                  <span className="live-dot" /> Travel, seen from the ground
-                </div>
+                                  Travel, seen from the ground
+                                </div>
                 <h1>
-                  <span className="hero-word" style={{ animationDelay: "240ms" }}>
-                                      Know
-                                    </span>{" "}
-                                    <span className="hero-word" style={{ animationDelay: "460ms" }}>
-                                      before
-                                    </span>
-                                    <br />
-                                    <span className="hero-word" style={{ animationDelay: "680ms" }}>
-                                      you
-                                    </span>{" "}
-                                    <span className="hero-word" style={{ animationDelay: "900ms" }}>
-                                      <em>go.</em>
-                                    </span>
-                </h1>
+                                  <span className="hero-word" style={{ animationDelay: "200ms" }}>
+                                    Know
+                                  </span>{" "}
+                                  <span className="hero-word" style={{ animationDelay: "500ms" }}>
+                                    before
+                                  </span>
+                                  <br />
+                                  <span className="hero-word" style={{ animationDelay: "800ms" }}>
+                                    you
+                                  </span>{" "}
+                                  <span className="hero-word" style={{ animationDelay: "1100ms" }}>
+                                    <em>go.</em>
+                                  </span>
+                                </h1>
                 <p className="hero-copy">
                   The latest on-the-ground updates help you see beyond the postcard:
                   what&apos;s crowded, closed, costly, or worth knowing today.
                 </p>
                 <a className="hero-link" href="#updates">
-                  Browse the latest field notes <span>↓</span>
-                </a>
+                                  Browse the latest field notes <span>↓</span>
+                                </a>
               </div>
             </section>
 
