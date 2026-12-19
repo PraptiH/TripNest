@@ -210,18 +210,21 @@ a {
   overflow: hidden;
 }
 
-.hero-overlay::before {
+.hero-image-frame {
   position: absolute;
   z-index: 0;
-  inset: 0 -10%;
-  --hero-image-shift: 9%;
+  inset: 0;
+  overflow: hidden;
+  transform: scaleX(-1);
+}
+
+.hero-image {
+  position: absolute;
+  inset: -3%;
   background-image: url("/images/hero-island.png");
   background-position: right 20%;
   background-size: 100% auto;
-  content: "";
-  transform: translate3d(var(--hero-image-shift), 0, 0) scaleX(-1) scale(1.02);
-  transform-origin: center;
-  animation: hero-image-motion 6s ease-in-out infinite alternate;
+  background-repeat: no-repeat;
   will-change: transform;
 }
 
@@ -232,16 +235,6 @@ a {
   background: linear-gradient(90deg, rgba(13, 36, 31, 0.72), rgba(13, 36, 31, 0.46) 48%, rgba(13, 36, 31, 0.08) 84%);
   content: "";
   pointer-events: none;
-}
-
-@keyframes hero-image-motion {
-  from {
-    transform: translate3d(var(--hero-image-shift), 0, 0) scaleX(-1) scale(1.02);
-  }
-
-  to {
-    transform: translate3d(calc(var(--hero-image-shift) + 2%), 0.6%, 0) scaleX(-1) scale(1.06);
-  }
 }
 
 .hero-content {
@@ -450,20 +443,23 @@ a {
   border-radius: 16px;
   background: var(--surface);
   box-shadow: 0 5px 20px rgba(25, 49, 38, 0.035);
-  transition: transform 180ms ease, box-shadow 180ms ease;
-}
-
-.report-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-card);
 }
 
 .report-photo {
   height: 214px;
   position: relative;
+  overflow: hidden;
   background-color: var(--color-muted);
   background-size: cover;
   background-position: center;
+}
+
+.report-photo-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
 }
 
 .report-photo::after {
@@ -990,8 +986,7 @@ a {
     background: linear-gradient(90deg, rgba(15, 42, 34, 0.74), rgba(15, 42, 34, 0.5) 62%, rgba(15, 42, 34, 0.18));
   }
 
-  .hero-overlay::before {
-    --hero-image-shift: 0%;
+  .hero-image {
     inset: 0;
     background-position: 40% top;
     background-size: auto 120%;
@@ -1197,8 +1192,11 @@ a {
     scroll-behavior: auto;
   }
 
-  .hero-overlay::before {
+  [data-motion-root],
+  [data-motion-root] [style] {
     animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   *,
