@@ -175,7 +175,7 @@ Use `next/font` in the root layout for Barlow Condensed, Newsreader, and Roboto;
 
 **Use:** Use one animated, full-bleed aerial island image as the hero backdrop, positioned so the island sits to the right of the headline. Keep the CTA legible; show dated sample reports in the feed below, clearly marked as examples.
 
-**Key Effects:** Full-bleed hero image with slow zoom and drift (disabled for reduced motion), subtle hover (200-250ms), smooth transitions, sharp shadows if any, clear type hierarchy, fast loading
+**Key Effects:** Full-bleed hero image with slow zoom and scroll parallax, one-time staggered scroll reveals, animated report filtering, subtle hover feedback, and smooth section transitions. Motion uses Framer Motion and honors `prefers-reduced-motion`; keep transforms and opacity restrained for performance.
 
 ### Page Pattern
 

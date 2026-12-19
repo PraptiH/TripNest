@@ -1,6 +1,12 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import {
+  AnimatePresence,
+  MotionConfig,
+  motion,
+    type Variants,
+} from "framer-motion";
 
 const categories = [
   "All updates",
@@ -152,6 +158,47 @@ function formatDate(date: string) {
   }).format(new Date(`${date}T12:00:00Z`));
 }
 
+const revealVariants: Variants = {
+  hidden: { opacity: 0, y: 18 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.55, ease: [0.16, 1, 0.3, 1] },
+  },
+};
+
+const staggerVariants: Variants = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.07, delayChildren: 0.04 } },
+};
+
+const itemVariants: Variants = {
+  hidden: { opacity: 0, y: 14 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] },
+  },
+};
+
+const reportVariants: Variants = {
+  hidden: { opacity: 0, y: 18 },
+  visible: (index: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.45,
+      delay: index * 0.055,
+      ease: [0.16, 1, 0.3, 1],
+    },
+  }),
+  exit: {
+    opacity: 0,
+    y: 8,
+    transition: { duration: 0.18, ease: "easeIn" },
+  },
+};
+
 export default function Home() {
   const [activeCategory, setActiveCategory] = useState<Category>("All updates");
   const [query, setQuery] = useState("");
@@ -159,7 +206,7 @@ export default function Home() {
   const [submitted, setSubmitted] = useState(false);
   const [formError, setFormError] = useState("");
     const mediaUrls = useRef<string[]>([]);
-    const heroRef = useRef<HTMLElement>(null);
+      const heroRef = useRef<HTMLElement>(null);
 
     useEffect(() => {
       const urls = mediaUrls.current;
@@ -267,70 +314,100 @@ export default function Home() {
   }
 
   return (
-    <main>
-      <header className="nav" id="top">
+    <MotionConfig reducedMotion="user">
+      <motion.main
+        data-motion-root
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.4, ease: "easeOut" }}
+      >
+      <motion.header
+        className="nav"
+        id="top"
+        initial={{ opacity: 0, y: -8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.08, ease: "easeOut" }}
+      >
         <a className="brand" href="#" aria-label="TripNest home">
           <span className="brand-mark">T</span>
           <span>Trip<span>Nest</span></span>
         </a>
         <nav className="nav-links" aria-label="Main navigation">
-          <a className="active" href="#updates">Live updates</a>
-          <a href="#how-it-works">How it works</a>
-          <a href="#trust">Trust &amp; verification</a>
+          <motion.a className="active" href="#updates" whileHover={{ y: -2 }}>Live updates</motion.a>
+          <motion.a href="#how-it-works" whileHover={{ y: -2 }}>How it works</motion.a>
+          <motion.a href="#trust" whileHover={{ y: -2 }}>Trust &amp; verification</motion.a>
         </nav>
-        <a className="primary-button small" href="#share-report">Share an update <span aria-hidden="true">+</span></a>
-      </header>
+        <motion.a
+          className="primary-button small"
+          href="#share-report"
+          whileHover={{ y: -2 }}
+          whileTap={{ scale: 0.98 }}
+        >
+          Share an update <span aria-hidden="true">+</span>
+        </motion.a>
+      </motion.header>
 
       <section className="hero" ref={heroRef}>
               <div
-                              className="hero-visual"
-                              role="img"
-                              aria-label="Illustrative Costa Rica-inspired eco-tourism mountain scenery, not live destination imagery"
-                            >
-                              <div className="hero-media">
-                                <div className="hero-media-inner" />
-                              </div>
-                              <div className="hero-overlay" />
-                                                          </div>
+                className="hero-visual"
+                role="img"
+                aria-label="Illustrative Costa Rica-inspired eco-tourism mountain scenery, not live destination imagery"
+              >
+                <div className="hero-media">
+                  <div className="hero-media-inner" />
+                </div>
+                <div className="hero-overlay" />
+              </div>
               <div className="hero-content">
                 <div className="live-label">
-                                  Travel, seen from the ground
-                                </div>
+                  Travel, seen from the ground
+                </div>
                 <h1>
-                                  <span className="hero-word" style={{ animationDelay: "200ms" }}>
-                                    Know
-                                  </span>{" "}
-                                  <span className="hero-word" style={{ animationDelay: "500ms" }}>
-                                    before
-                                  </span>
-                                  <br />
-                                  <span className="hero-word" style={{ animationDelay: "800ms" }}>
-                                    you
-                                  </span>{" "}
-                                  <span className="hero-word" style={{ animationDelay: "1100ms" }}>
-                                    <em>go.</em>
-                                  </span>
-                                </h1>
+                  <span className="hero-word" style={{ animationDelay: "200ms" }}>
+                    Know
+                  </span>{" "}
+                  <span className="hero-word" style={{ animationDelay: "500ms" }}>
+                    before
+                  </span>
+                  <br />
+                  <span className="hero-word" style={{ animationDelay: "800ms" }}>
+                    you
+                  </span>{" "}
+                  <span className="hero-word" style={{ animationDelay: "1100ms" }}>
+                    <em>go.</em>
+                  </span>
+                </h1>
                 <p className="hero-copy">
                   The latest on-the-ground updates help you see beyond the postcard:
                   what&apos;s crowded, closed, costly, or worth knowing today.
                 </p>
                 <a className="hero-link" href="#updates">
-                                  Browse the latest field notes <span>↓</span>
-                                </a>
+                  Browse the latest field notes <span>↓</span>
+                </a>
               </div>
             </section>
 
       <section className="section updates-section" id="updates">
         <div className="section-heading">
-          <div>
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.18 }}
+            variants={revealVariants}
+          >
             <p className="section-kicker">The ground truth</p>
             <h2>The latest from the ground</h2>
             <p className="section-description">Every update is time-stamped. Newer reports may be more useful—but always check local guidance.</p>
-          </div>
+          </motion.div>
         </div>
 
-        <div className="feed-tools">
+        <motion.div
+          className="feed-tools"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.12 }}
+          variants={revealVariants}
+        >
           <label className="feed-search">
             <span className="sr-only">Search reports by place or topic</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 18a7.5 7.5 0 1 1 4.8-13.2A7.5 7.5 0 0 1 10.5 18Zm0-2a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11Zm5.1-.8 5.1 5.1-1.4 1.4-5.1-5.1 1.4-1.4Z" /></svg>
@@ -343,29 +420,51 @@ export default function Home() {
           </label>
           <div className="filter-list" aria-label="Filter reports by topic">
             {categories.map((category) => (
-              <button
+              <motion.button
                 className={`filter-chip${activeCategory === category ? " selected" : ""}`}
                 key={category}
                 onClick={() => setActiveCategory(category)}
                 type="button"
                 aria-pressed={activeCategory === category}
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.97 }}
               >
                 {category !== "All updates" && <CategoryIcon category={category} />}
                 {category}
-              </button>
+              </motion.button>
             ))}
           </div>
-        </div>
+        </motion.div>
 
         <div className="report-grid" aria-live="polite">
-          {filteredReports.map((report) => (
-            <article className="report-card" key={report.id}>
+          <AnimatePresence mode="popLayout">
+          {filteredReports.map((report, index) => (
+            <motion.article
+              className="report-card"
+              key={report.id}
+              custom={index}
+              variants={reportVariants}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+              layout
+              whileHover={{ y: -3 }}
+              transition={{ layout: { duration: 0.28, ease: "easeOut" } }}
+            >
               <div
                 className={`report-photo${report.image && report.mediaKind !== "video" ? "" : " no-photo"}`}
-                style={report.image && report.mediaKind !== "video" ? { backgroundImage: `url("${report.image}")` } : undefined}
                 role={report.mediaKind === "video" ? undefined : "img"}
                 aria-label={report.mediaKind === "video" ? undefined : report.imageAlt || "No photo attached to this report"}
               >
+                {report.image && report.mediaKind !== "video" && (
+                  <motion.div
+                    className="report-photo-image"
+                    aria-hidden="true"
+                    style={{ backgroundImage: `url("${report.image}")` }}
+                    whileHover={{ scale: 1.045 }}
+                    transition={{ duration: 0.65, ease: "easeOut" }}
+                  />
+                )}
                 {report.mediaKind === "video" && <video className="report-video" src={report.image} controls aria-label={report.imageAlt} />}
                 {report.visitorUpload && <span className="photo-caption">Visitor media · local preview</span>}
                 {!report.image && <span className="no-photo-label">No photo attached</span>}
@@ -385,41 +484,73 @@ export default function Home() {
                   </div>
                 )}
               </div>
-            </article>
+            </motion.article>
           ))}
           {filteredReports.length === 0 && (
-            <div className="empty-state">
+            <motion.div
+              className="empty-state"
+              key="empty"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.28, ease: "easeOut" }}
+            >
               <span aria-hidden="true">⌕</span>
               <h3>No matching updates</h3>
               <p>Try another place or topic, or be the first to share what you find.</p>
               <button type="button" onClick={() => { setQuery(""); setActiveCategory("All updates"); }}>Clear filters</button>
-            </div>
+            </motion.div>
           )}
+          </AnimatePresence>
         </div>
       </section>
 
       <section className="how-section" id="how-it-works">
         <div className="how-inner">
-          <div>
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.18 }}
+            variants={revealVariants}
+          >
             <p className="section-kicker">A clearer picture</p>
             <h2>Travel with your eyes open.</h2>
             <p className="section-description">TripNest is designed to put the context behind a destination in one place—not just the highlights.</p>
-          </div>
-          <div className="how-steps">
-            <article><span>01</span><div><h3>Check the latest</h3><p>Browse dated reports about crowds, transport, weather, costs, stays, and food.</p></div></article>
-            <article><span>02</span><div><h3>See what&apos;s verified</h3><p>Understand whether a post has been checked, confirmed by others, or is still unverified.</p></div></article>
-            <article><span>03</span><div><h3>Share what you find</h3><p>Help the next traveler with an honest, time-stamped report from your visit.</p></div></article>
-          </div>
+          </motion.div>
+          <motion.div
+            className="how-steps"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.16 }}
+            variants={staggerVariants}
+          >
+            <motion.article variants={itemVariants}><span>01</span><div><h3>Check the latest</h3><p>Browse dated reports about crowds, transport, weather, costs, stays, and food.</p></div></motion.article>
+            <motion.article variants={itemVariants}><span>02</span><div><h3>See what&apos;s verified</h3><p>Understand whether a post has been checked, confirmed by others, or is still unverified.</p></div></motion.article>
+            <motion.article variants={itemVariants}><span>03</span><div><h3>Share what you find</h3><p>Help the next traveler with an honest, time-stamped report from your visit.</p></div></motion.article>
+          </motion.div>
         </div>
       </section>
 
       <section className="share-section" id="share-report">
-        <div className="share-copy">
+        <motion.div
+          className="share-copy"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.16 }}
+          variants={revealVariants}
+        >
           <p className="section-kicker">Help the next traveler</p>
           <h2>What did you find on the ground?</h2>
           <p>Share a practical update. Your post will be marked as needing verification until it can be checked.</p>
-        </div>
-        <form className="report-form" onSubmit={addReport}>
+        </motion.div>
+        <motion.form
+          className="report-form"
+          onSubmit={addReport}
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.12 }}
+          transition={{ duration: 0.55, delay: 0.08, ease: "easeOut" }}
+        >
           <label>
             <span>Where is the update?</span>
             <input name="destination" placeholder="e.g. Ubud, Bali" required maxLength={80} />
@@ -438,39 +569,53 @@ export default function Home() {
             <span>Add a recent photo or video (optional, 15 MB max)</span>
             <input name="media" type="file" accept="image/*,video/*" />
           </label>
-          <button className="primary-button submit-report" type="submit">Post example update <span aria-hidden="true">→</span></button>
+          <motion.button
+            className="primary-button submit-report"
+            type="submit"
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.98 }}
+          >
+            Post example update <span aria-hidden="true">→</span>
+          </motion.button>
           <p className="form-note">Prototype only: this post appears on this page and isn&apos;t sent to a server or independently verified.</p>
           {formError && <p className="form-error" role="alert">{formError}</p>}
           {submitted && <p className="form-success" role="status">Your example update was added and marked “Needs verification.”</p>}
-        </form>
+        </motion.form>
       </section>
 
       <footer className="footer" id="trust">
         <div className="footer-inner">
-          <div className="footer-brand-block">
+          <motion.div
+            className="footer-brand-block"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={revealVariants}
+          >
             <a className="brand footer-brand" href="#top" aria-label="TripNest home">
               <span className="brand-mark">T</span>
               <span>Trip<span>Nest</span></span>
             </a>
             <p className="footer-description">Know what a place is really like before you go.</p>
-          </div>
+          </motion.div>
           <nav className="footer-navigation" aria-label="Footer navigation">
             <div className="footer-column">
               <h2>Explore</h2>
-              <a href="#updates">Latest updates</a>
-              <a href="#how-it-works">How it works</a>
+              <motion.a href="#updates" whileHover={{ x: 3 }}>Latest updates</motion.a>
+              <motion.a href="#how-it-works" whileHover={{ x: 3 }}>How it works</motion.a>
             </div>
             <div className="footer-column">
               <h2>Contribute</h2>
-              <a href="#share-report">Share an update</a>
+              <motion.a href="#share-report" whileHover={{ x: 3 }}>Share an update</motion.a>
             </div>
           </nav>
         </div>
         <div className="footer-bottom">
           <span>© TripNest</span>
-          <a href="#top">Back to top ↑</a>
+          <motion.a href="#top" whileHover={{ x: 3 }}>Back to top ↑</motion.a>
         </div>
       </footer>
-    </main>
+      </motion.main>
+    </MotionConfig>
   );
 }
